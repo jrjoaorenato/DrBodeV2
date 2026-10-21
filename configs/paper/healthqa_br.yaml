@@ -1,0 +1,39 @@
+# Paper protocol (Section 6): 3 runs with seeds 42/43/44 (seed + run index), T=0.1, top-p=0.9.
+name: ${dataset}-${model_id}-paper
+output_dir: results/eval/${dataset}/${model_id}-paper
+
+dataset:
+  kind: healthqa_br
+  path: Larxel/healthqa-br
+  split: train
+  max_samples: null
+  shuffle_seed: null
+  exclude_sources:
+    - Revalida
+  shuffle_options: false
+
+model:
+  model_id: qwen3-4b
+  inventory_path: models.yaml
+  wrapper: qwen
+  device: null
+  thinking_mode: false
+
+prompt:
+  template_folder: src/drbode_core/prompts
+  template_path: qa_mc_zs.j2
+  system_prompt: null
+
+generation:
+  do_sample: true
+  num_runs: 3
+  seed: 42
+  max_new_tokens: 5
+  temperature: 0.1
+  top_p: 0.9
+
+evaluation:
+  task_type: mcqa
+  n_bins: 10
+  bootstrap_samples: 5000
+  use_comet: false

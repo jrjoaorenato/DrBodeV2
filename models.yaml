@@ -1,0 +1,53 @@
+# Model inventory used by `drbode-eval`.
+# Public models are loaded from Hugging Face. Local checkpoints can be added with a
+# `path` pointing to the `models/` folder (see models/README.md).
+
+models:
+  # ── Qwen3 baselines ─────────────────────────────────────────
+  qwen3-1.7b:
+    name: "Qwen3 1.7B (Base)"
+    path: "Qwen/Qwen3-1.7B"
+    quantization: "None"
+
+  qwen3-4b:
+    name: "Qwen3 4B (Base)"
+    path: "Qwen/Qwen3-4B"
+    quantization: "None"
+
+  qwen3-4b-nf4:
+    name: "Qwen3 4B (Base, NF4)"
+    path: "Qwen/Qwen3-4B"
+    quantization: "nf4"
+
+  qwen3-8b:
+    name: "Qwen3 8B (Base)"
+    path: "Qwen/Qwen3-8B"
+    quantization: "None"
+
+  # ── InternLM family ─────────────────────────────────────────
+  internlm3-8b:
+    name: "InternLM3-8B-Instruct"
+    path: "internlm/internlm3-8b-instruct"
+    quantization: "None"
+
+  drbode-v2:
+    name: "DrBode-V2"
+    path: "recogna-nlp/doutor-bode-v2"
+    quantization: "None"
+
+  chatbode-7b:
+    name: "ChatBode-7B"
+    path: "recogna-nlp/internlm-chatbode-7b"
+    quantization: "None"
+
+  drbode-7b-240k:
+    name: "DrBode-7B-240k"
+    base-model: chatbode-7b
+    path: "recogna-nlp/doutor-bode-7b-240k"
+    quantization: "None"
+
+  drbode-7b-360k:
+    name: "DrBode-7B-360k"
+    base-model: chatbode-7b
+    path: "recogna-nlp/doutor-bode-7b-360k"
+    quantization: "None"

@@ -1,0 +1,11 @@
+# Objective benchmarks used in the paper. Dataset paths are resolved relative to
+# this file; model.model_id in each dataset config is overridden by --model.
+# A paired significance report vs. the model's base (models.yaml `base-model`)
+# is written to <output_dir>/<model>/significance_vs_base.json.
+
+output_dir: results/paper
+continue_on_error: true
+
+datasets:
+  - drbodebench_v2.yaml
+  - healthqa_br.yaml

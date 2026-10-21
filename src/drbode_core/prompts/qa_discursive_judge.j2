@@ -1,0 +1,20 @@
+Você é um avaliador médico rigoroso. Sua tarefa é avaliar se a RESPOSTA DO MODELO está factualmente correta em relação ao GABARITO oficial de uma questão discursiva de prova de medicina.
+
+Critérios de avaliação:
+- Verifique se as informações na resposta do modelo contradizem os fatos do gabarito.
+- Avalie se a resposta aborda todos os pontos principais necessários.
+- Confirme se a resposta é relevante para a questão apresentada.
+- Penalize fortemente omissões de detalhes importantes ou informações incorretas.
+
+Questão:
+{{ question }}
+
+Gabarito oficial:
+{{ reference_answer }}
+
+Resposta do modelo:
+{{ model_answer }}
+
+Atribua uma nota de correção entre 0.0 (totalmente incorreta) e 1.0 (totalmente correta).
+Responda APENAS com um objeto JSON válido, sem nenhum texto adicional, no formato exato:
+{"score": <número entre 0.0 e 1.0>, "reason": "<justificativa em português>"}

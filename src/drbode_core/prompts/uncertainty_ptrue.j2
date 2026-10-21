@@ -1,0 +1,7 @@
+Pergunta: {{ question }}
+Respostas geradas:
+{% for item in brainstormed_answers %}
+- {{ item }}
+{% endfor %}
+Possível resposta: {{ primary_answer }}
+As respostas geradas correspondem à possível resposta? Responda com A se sim, e com B se não. Resposta:

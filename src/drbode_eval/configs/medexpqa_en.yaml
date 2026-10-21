@@ -1,0 +1,36 @@
+name: ${dataset}-${model_id}-greedy
+output_dir: results/eval/${dataset}/${model_id}-greedy
+
+dataset:
+  kind: medexpqa
+  path: HiTZ/MedExpQA
+  split: test
+  language: en
+  shuffle_seed: null
+  shuffle_options: false
+
+model:
+  model_id: qwen3-4b
+  inventory_path: models.yaml
+  wrapper: qwen
+  device: null
+  thinking_mode: false
+
+prompt:
+  template_folder: src/drbode_core/prompts
+  template_path: qa_mc_zs_en.j2
+  system_prompt: null
+
+generation:
+  do_sample: false
+  num_runs: 1
+  seed: 42
+  max_new_tokens: 5
+  temperature: 1.0
+  top_p: 1.0
+
+evaluation:
+  task_type: mcqa
+  n_bins: 10
+  bootstrap_samples: 1000
+  use_comet: false

@@ -1,0 +1,11 @@
+.env
+outputs/
+checkpoints/
+wandb/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+results/
+_results_discursivo/
+models/*
+!models/README.md

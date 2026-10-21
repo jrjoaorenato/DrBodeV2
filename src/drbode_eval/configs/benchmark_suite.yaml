@@ -1,0 +1,29 @@
+# Full drbode-eval benchmark suite: every dataset a model is evaluated on when
+# `drbode-eval run-benchmark` is used. Dataset paths are resolved relative to
+# this file. Every entry uses greedy decoding (do_sample: false); the
+# model.model_id in each referenced config is overridden by --model.
+
+output_dir: results/benchmark
+continue_on_error: true
+
+datasets:
+  - drbodebench.yaml
+  - healthqa_br.yaml
+  - medqa.yaml
+  - mmlu_clinical_knowledge.yaml
+  - mmlu_professional_medicine.yaml
+  - mmlu_medical_genetics.yaml
+  - mmlu_anatomy.yaml
+  - pubmedqa.yaml
+  - headqa_en.yaml
+  - headqa_es.yaml
+  - frenchmedmcqa.yaml
+  - perumedqa.yaml
+  - medexpqa_en.yaml
+  - medexpqa_es.yaml
+  - medexpqa_fr.yaml
+  - medexpqa_it.yaml
+  - medqa_swe.yaml
+  - flores.yaml
+  - opus.yaml
+  - wmt24biomed.yaml

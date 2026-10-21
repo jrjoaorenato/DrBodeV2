@@ -1,0 +1,39 @@
+name: ${dataset}-${model_id}-greedy
+output_dir: results/eval/${dataset}/${model_id}-greedy
+
+dataset:
+  kind: translation
+  name: opus
+  split: test
+  shuffle_seed: null
+
+model:
+  model_id: qwen3-4b
+  inventory_path: models.yaml
+  wrapper: qwen
+  device: null
+  thinking_mode: false
+
+prompt:
+  template_folder: src/drbode_core/prompts
+  template_path: null
+  system_prompt: |
+    You are an expert translator.
+    Translate the following text from English to Brazilian Portuguese.
+    Produce a fluent, accurate, and natural-sounding translation.
+    Preserve the original meaning, tone, and style.
+    Do not add explanations, notes, or any text beyond the translation itself.
+
+generation:
+  do_sample: false
+  num_runs: 1
+  seed: 42
+  max_new_tokens: 512
+  temperature: 1.0
+  top_p: 1.0
+
+evaluation:
+  task_type: translation
+  n_bins: 10
+  bootstrap_samples: 1000
+  use_comet: false

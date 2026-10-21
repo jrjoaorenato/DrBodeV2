@@ -1,0 +1,9 @@
+Responda a seguinte questão de uma prova de medicina. Você deverá responder apenas com a letra da alternativa correta, sem adicionar nenhum comentário ou escrita além da alternativa correta.
+
+Questão:
+{{ question }}
+
+Alternativas:
+{% for key, value in choices.items() %}
+{{ key }}) {{ value }}
+{% endfor %}

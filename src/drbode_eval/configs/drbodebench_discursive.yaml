@@ -1,0 +1,42 @@
+name: ${dataset}-${model_id}-greedy
+output_dir: results/eval/${dataset}/${model_id}-greedy
+
+dataset:
+  kind: discursive
+  path: data/drbodebench-discursivo.json
+  split: train
+  shuffle_seed: null
+
+model:
+  model_id: qwen3-4b
+  inventory_path: models.yaml
+  wrapper: qwen
+  device: null
+  thinking_mode: false
+
+prompt:
+  template_folder: src/drbode_core/prompts
+  template_path: qa_discursive_zs.j2
+  system_prompt: null
+
+generation:
+  do_sample: false
+  num_runs: 1
+  seed: 42
+  max_new_tokens: 1000
+  temperature: 1.0
+  top_p: 1.0
+
+evaluation:
+  task_type: discursive
+  bootstrap_samples: 1000
+  bertscore_model: neuralmind/bert-base-portuguese-cased
+  bertscore_layer: 9
+  bertscore_idf: false
+  judge:
+    enabled: false
+    provider: openai
+    model: gpt-4o-mini
+    api_key_env: OPENAI_API_KEY
+    threshold: 0.5
+    max_tokens: 1024

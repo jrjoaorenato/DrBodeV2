@@ -1,0 +1,9 @@
+Answer the following medical exam question. Respond only with the letter of the correct option. Do not add any comments, explanations, or other text.
+
+Question:
+{{ question }}
+
+Options:
+{% for key, value in choices.items() %}
+{{ key }}) {{ value }}
+{% endfor %}
